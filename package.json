@@ -1,0 +1,26 @@
+{
+  "name": "orders-sharded-backend",
+  "version": "1.0.0",
+  "description": "Application-level sharded orders API with streaming CSV ingest",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "generate:csv": "node scripts/generate-orders-csv.mjs",
+    "load-test": "node scripts/load-test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^7.14.0",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "busboy": "^1.6.0",
+    "express": "^4.21.1",
+    "pg": "^8.13.1",
+    "pg-format": "^1.0.4",
+    "uuid": "^11.0.3"
+  }
+}
